@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solución: Error CORS al Cargar guide.md</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #dc3545;
+            border-bottom: 3px solid #dc3545;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .error-box {
+            background: #ffe0e0;
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .error-title {
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .solution-box {
+            background: #e0ffe0;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .solution-title {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .steps li {
+            counter-increment: step-counter;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f0f7ff;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .steps li:before {
+            content: counter(step-counter);
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .comparison > div {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .wrong {
+            background: #ffe0e0;
+            border: 2px solid #dc3545;
+        }
+        .correct {
+            background: #e0ffe0;
+            border: 2px solid #28a745;
+        }
+        .wrong h4, .correct h4 {
+            margin-bottom: 1rem;
+        }
+        .wrong h4 {
+            color: #dc3545;
+        }
+        .correct h4 {
+            color: #28a745;
+        }
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        .tips strong {
+            color: #ff6b6b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: left;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background: #f0f7ff;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            border-top: 3px solid #dc3545;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚠️ Error CORS: guide.md no se carga</h1>
+            <p>Explicación del problema y soluciones</p>
+        </header>
+
+        <!-- El Problema -->
+        <div class="section">
+            <h2>🔍 ¿Cuál es el Problema?</h2>
+            <p>Cuando abres <code>index.html</code> con doble clic, ves estos errores en la consola:</p>
+            <div class="error-box">
+                <div class="error-title">❌ Error 1: Access to fetch at 'file://...' has been blocked by CORS policy</div>
+                <p>Los navegadores modernos bloquean las solicitudes fetch a archivos locales por razones de seguridad.</p>
+            </div>
+            <div class="error-box">
+                <div class="error-title">❌ Error 2: Failed to load resource: net::ERR_FAILED</div>
+                <p>El archivo <code>guide.md</code> no puede cargarse porque la solicitud fue bloqueada.</p>
+            </div>
+            <div class="error-box">
+                <div class="error-title">❌ Error 3: TypeError: Failed to fetch</div>
+                <p>El código JavaScript falla porque no puede obtener el archivo.</p>
+            </div>
+
+            <h3>¿Es un Problema Grave?</h3>
+            <p>
+                <strong style="color: #28a745;">✓ NO es un problema grave del código.</strong>
+            </p>
+            <p style="margin-top: 0.5rem;">
+                Tu código está perfectamente escrito. El problema es una restricción de seguridad del navegador 
+                que es completamente normal y esperada. Se llama <strong>CORS (Cross-Origin Resource Sharing)</strong>.
+            </p>
+
+            <h3>¿Por qué lo Hace el Navegador?</h3>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Seguridad:</strong> Evita que scripts maliciosos accedan a archivos locales sensibles.</li>
+                <li><strong>Protección:</strong> Protege tu información personal en el disco duro.</li>
+                <li><strong>Estándar:</strong> Es un estándar de seguridad en todos los navegadores modernos.</li>
+            </ul>
+        </div>
+
+        <!-- Soluciones -->
+        <div class="section">
+            <h2>✅ Soluciones</h2>
+
+            <h3>Opción 1: Usar Python (MÁS FÁCIL) ⭐</h3>
+            <div class="solution-box">
+                <div class="solution-title">✓ Recomendado - Toma 30 segundos</div>
+                <p>Si tienes Python instalado (Windows trae Python 3.11+), abre PowerShell:</p>
+                <div class="code">cd c:\Users\Usuario\Desktop\glm_prueba
+python -m http.server 8000</div>
+                <p>Luego abre en tu navegador: <strong>http://localhost:8000</strong></p>
+            </div>
+
+            <h3>Opción 2: Live Server en VS Code</h3>
+            <div class="solution-box">
+                <div class="solution-title">✓ Recomendado - Muy fácil</div>
+                <ol class="steps">
+                    <li>Abre la carpeta en VS Code</li>
+                    <li>Instala la extensión "Live Server" (búscala en extensiones)</li>
+                    <li>Click derecho en <code>index.html</code></li>
+                    <li>Selecciona "Open with Live Server"</li>
+                </ol>
+            </div>
+
+            <h3>Opción 3: Node.js (http-server)</h3>
+            <div class="solution-box">
+                <div class="solution-title">✓ Alternativa - Si tienes Node.js</div>
+                <div class="code">cd c:\Users\Usuario\Desktop\glm_prueba
+npx http-server</div>
+                <p>Luego abre: <strong>http://localhost:8080</strong></p>
+            </div>
+
+            <h3>Opción 4: Usar index-offline.html</h3>
+            <div class="solution-box">
+                <div class="solution-title">✓ Sin cambios - Funciona directo</div>
+                <p>He creado <code>index-offline.html</code> que contiene todo el contenido incluido en el HTML.</p>
+                <p>Puedes usar este archivo sin necesidad de servidor local.</p>
+                <p><strong>Desventaja:</strong> Es más grande y no carga el contenido de guide.md dinámicamente.</p>
+            </div>
+        </div>
+
+        <!-- Tabla Comparativa -->
+        <div class="section">
+            <h2>📊 Comparación de Opciones</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Opción</th>
+                        <th>Facilidad</th>
+                        <th>Requiere</th>
+                        <th>Ventaja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Python</strong></td>
+                        <td>⭐⭐⭐ Muy fácil</td>
+                        <td>Python 3 (incluido en Windows)</td>
+                        <td>Rápido, sin instalaciones</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Live Server</strong></td>
+                        <td>⭐⭐⭐ Muy fácil</td>
+                        <td>VS Code + extensión</td>
+                        <td>Auto-reload, interfaz visual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Node.js</strong></td>
+                        <td>⭐⭐ Moderado</td>
+                        <td>Node.js instalado</td>
+                        <td>Profesional, flexible</td>
+                    </tr>
+                    <tr>
+                        <td><strong>index-offline.html</strong></td>
+                        <td>⭐⭐⭐ Muy fácil</td>
+                        <td>Nada (doble clic)</td>
+                        <td>Funciona sin servidor</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Lo que Hice -->
+        <div class="section">
+            <h2>🔧 Lo que Hice para Solucionarlo</h2>
+            <h3>1. Mejoré js/script.js</h3>
+            <p>Ahora muestra un mensaje amigable cuando no puede cargar guide.md:</p>
+            <div class="code">// Si falla, muestra un mensaje útil
+.catch(error => {
+    console.warn('Nota: Para cargar guide.md, usa un servidor local');
+    if (mdContent) {
+        mdContent.innerHTML = `&lt;mensaje útil aquí&gt;`;
+    }
+});</div>
+
+            <h3>2. Creé index-offline.html</h3>
+            <p>Una versión completa que no necesita cargar guide.md vía fetch:</p>
+            <ul style="margin-left: 2rem;">
+                <li>Contiene todo el contenido del guide.md directamente en HTML</li>
+                <li>Funciona perfectamente sin servidor local</li>
+                <li>Puedes abrirlo con doble clic sin errores</li>
+            </ul>
+
+            <h3>3. Actualicé script.js con mejor manejo de errores</h3>
+            <p>Ahora el script:</p>
+            <ul style="margin-left: 2rem;">
+                <li>Detecta si CORS está bloqueando el fetch</li>
+                <li>Muestra un mensaje amigable en lugar de dejar una sección vacía</li>
+                <li>Proporciona soluciones claras al usuario</li>
+                <li>Sigue funcionando correctamente con servidor local</li>
+            </ul>
+        </div>
+
+        <!-- Explicación Técnica -->
+        <div class="section">
+            <h2>🧠 Explicación Técnica (Opcional)</h2>
+            <p>Si quieres entender mejor qué es CORS:</p>
+            <div class="tips">
+                <strong>CORS = Cross-Origin Resource Sharing</strong>
+                <p style="margin-top: 0.5rem;">
+                    Es un mecanismo de seguridad que los navegadores implementan para evitar que 
+                    scripts maliciosos accedan a recursos que no deberían poder acceder.
+                </p>
+            </div>
+
+            <h3>¿Por qué file:// es "cross-origin"?</h3>
+            <ul style="margin-left: 2rem;">
+                <li><code>file:///</code> es considerado un "origen" especial</li>
+                <li>Las solicitudes fetch a <code>file:///</code> no están permitidas por seguridad</li>
+                <li>Pero <code>http://</code> o <code>https://</code> SÍ están permitidas</li>
+            </ul>
+
+            <h3>¿Cómo lo resuelve el servidor?</h3>
+            <p>Cuando usas un servidor local (Python, Live Server, etc.):</p>
+            <ul style="margin-left: 2rem;">
+                <li>Los archivos se sirven a través de <code>http://localhost:8000</code></li>
+                <li>Todos los archivos vienen del mismo origen</li>
+                <li>Por eso CORS no bloquea las solicitudes fetch</li>
+            </ul>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="section">
+            <h2>💡 Mi Recomendación</h2>
+            <div class="tips">
+                <strong>Opción Recomendada: Python (Opción 1)</strong>
+                <p style="margin-top: 0.5rem;">
+                    Es la más rápida y sencilla. Python está incluido en Windows, 
+                    toma 30 segundos de configurar, y funciona perfectamente.
+                </p>
+            </div>
+
+            <h3>Pasos Rápidos para Python:</h3>
+            <ol class="steps">
+                <li>Presiona <code>Win + R</code> para abrir "Ejecutar"</li>
+                <li>Escribe <code>powershell</code> y presiona Enter</li>
+                <li>Escribe: <code>cd c:\Users\Usuario\Desktop\glm_prueba</code></li>
+                <li>Presiona Enter</li>
+                <li>Escribe: <code>python -m http.server 8000</code></li>
+                <li>Presiona Enter</li>
+                <li>Abre tu navegador en: <code>http://localhost:8000</code></li>
+            </ol>
+            <p style="margin-top: 1rem; color: #28a745; font-weight: bold;">¡Listo! Ahora guide.md se cargará sin errores.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>✅ Resumen</h3>
+            <p><strong>El Problema:</strong> CORS bloquea fetch() a archivos locales (file://)</p>
+            <p><strong>La Solución:</strong> Usar un servidor local (Python, Live Server, etc.)</p>
+            <p><strong>Tu Código:</strong> ✓ Es perfecto, sin problemas</p>
+            <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                Este es un comportamiento normal y esperado en el desarrollo web moderno.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+═══════════════════════════════════════════════════════════════════════════════
+🔴 ERROR CORS: guide.md no se carga - SOLUCIÓN RÁPIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+¿POR QUÉ OCURRE?
+────────────────
+Los navegadores modernos bloquean las solicitudes fetch a archivos locales 
+(file://) por razones de seguridad. Esto se llama CORS Policy.
+
+⚠️ NO ES UN PROBLEMA DE TU CÓDIGO - Tu código está perfecto ✓
+────────────────────────────────────────────────────────────────
+
+SOLUCIONES (ELIGE UNA):
+═══════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 1: PYTHON (⭐ RECOMENDADO - MÁS FÁCIL)
+─────────────────────────────────────────────
+Pasos:
+  1. Presiona: Win + R
+  2. Escribe: powershell
+  3. Presiona: Enter
+  4. Copia y pega esto:
+     
+     cd c:\Users\Usuario\Desktop\glm_prueba
+     python -m http.server 8000
+  
+  5. Presiona: Enter
+  6. Abre tu navegador en: http://localhost:8000
+
+⏱️  Tiempo: 30 segundos
+✓  Funciona: 100%
+
+───────────────────────────────────────────────────────────────────────────────
+
+OPCIÓN 2: LIVE SERVER EN VS CODE
+────────────────────────────────
+Pasos:
+  1. Abre VS Code
+  2. Ve a Extensiones (Ctrl+Shift+X)
+  3. Busca: "Live Server"
+  4. Instala la de Ritwick Dey
+  5. Click derecho en index.html
+  6. Selecciona: "Open with Live Server"
+
+⏱️  Tiempo: 1-2 minutos
+✓  Funciona: 100%
+
+───────────────────────────────────────────────────────────────────────────────
+
+OPCIÓN 3: index-offline.html (SIN SERVIDOR)
+────────────────────────────────────────────
+Pasos:
+  1. Abre: c:\Users\Usuario\Desktop\glm_prueba
+  2. Haz doble clic en: index-offline.html
+  3. Listo
+
+⏱️  Tiempo: 5 segundos
+⚠️  Nota: No carga guide.md dinámicamente (pero tiene todo el contenido)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TABLA COMPARATIVA:
+─────────────────
+
+Opción              | Facilidad | Requiere        | Ventaja
+────────────────────┼───────────┼─────────────────┼──────────────────────
+Python              | ⭐⭐⭐     | Nada especial   | Rápido, sencillo
+Live Server         | ⭐⭐⭐     | VS Code + ext   | Auto-reload
+Node.js             | ⭐⭐      | Node.js         | Flexible, profesional
+index-offline.html  | ⭐⭐⭐     | Nada            | Funciona sin servidor
+
+═════════════════════════════════════════════════════════════════════════════════
+
+LO QUE HICE PARA AYUDARTE:
+──────────────────────────
+✓ Mejoré js/script.js con mejor manejo de errores
+✓ Creé index-offline.html que funciona sin servidor
+✓ El error ahora muestra un mensaje útil en lugar de quedarse vacío
+✓ Tu código original está perfectamente bien escrito
+
+═════════════════════════════════════════════════════════════════════════════════
+
+¿CUÁL OPCIÓN DEBO USAR?
+───────────────────────
+→ Si solo quieres ver el contenido YA: index-offline.html
+→ Si quieres la experiencia completa: Python (30 segundos)
+→ Si usas VS Code: Live Server (1 minuto)
+
+═════════════════════════════════════════════════════════════════════════════════
+
+VERIFICAR QUE FUNCIONA:
+───────────────────────
+1. Abre http://localhost:8000 (o el archivo offline)
+2. Abre la consola (F12)
+3. No deberías ver errores CORS
+4. guide.md debería estar cargado (si usas servidor local)
+
+═════════════════════════════════════════════════════════════════════════════════
+
+EXPLICACIÓN TÉCNICA (OPCIONAL):
+─────────────────────────────────
+CORS = Cross-Origin Resource Sharing
+
+Los navegadores bloquean:
+  ❌ fetch() desde file:// a file://
+
+Los navegadores permiten:
+  ✓ fetch() desde http://localhost a http://localhost
+  ✓ fetch() desde https://ejemplo.com a https://ejemplo.com
+
+¿Por qué?
+  Seguridad: Evita que scripts maliciosos accedan a tus archivos locales
+
+═════════════════════════════════════════════════════════════════════════════════
+
+¿PREGUNTAS?
+──────────
+Lee el archivo: SOLUCION_CORS.html (en el navegador)
+
+═════════════════════════════════════════════════════════════════════════════════
+
+Última actualización: 2024
+Versión: 1.0

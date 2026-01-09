@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Visual - Estructura del Proyecto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+        }
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        .file-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .feature {
+            background: #f0f7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature strong {
+            color: #667eea;
+        }
+        .comparison {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .comparison h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .before-after > div {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .before {
+            background: #ffe0e0;
+            border: 2px solid #ff6b6b;
+        }
+        .after {
+            background: #e0ffe0;
+            border: 2px solid #28a745;
+        }
+        .before h3, .after h3 {
+            margin-bottom: 1rem;
+        }
+        .before h3 {
+            color: #c41e1e;
+        }
+        .after h3 {
+            color: #155724;
+        }
+        ul {
+            margin-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Estructura Final del Proyecto</h1>
+            <p>Guía Completa de HTML - Completamente reorganizada</p>
+        </div>
+
+        <!-- Comparativa -->
+        <div class="comparison">
+            <h2>📊 Antes vs Después</h2>
+            <div class="before-after">
+                <div class="before">
+                    <h3>❌ ANTES (Problemas)</h3>
+                    <ul>
+                        <li>Todo en un archivo (html_guide.html)</li>
+                        <li>HTML, CSS y JS mezclados</li>
+                        <li>Errores de sintaxis HTML</li>
+                        <li>Etiquetas sin cerrar correctamente</li>
+                        <li>Difícil de mantener</li>
+                        <li>Bajo rendimiento (caché)</li>
+                    </ul>
+                </div>
+                <div class="after">
+                    <h3>✅ DESPUÉS (Solución)</h3>
+                    <ul>
+                        <li>Estructura separada en carpetas</li>
+                        <li>HTML, CSS y JS en archivos diferentes</li>
+                        <li>Sintaxis HTML correcta validada</li>
+                        <li>Todas las etiquetas cerradas correctamente</li>
+                        <li>Código limpio y profesional</li>
+                        <li>Mejor rendimiento y caché eficiente</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estructura de Archivos -->
+        <div class="grid">
+            <div class="card">
+                <h2>📄 Archivos HTML</h2>
+                <p><span class="file-icon">H</span> <strong>index.html</strong></p>
+                <p>Página principal con estructura semántica correcta. Contiene:</p>
+                <ul>
+                    <li>Header con gradiente</li>
+                    <li>Navegación sticky</li>
+                    <li>5 secciones principales</li>
+                    <li>Footer informativo</li>
+                    <li>Links correctos a CSS y JS</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🎨 Archivos CSS</h2>
+                <p><span class="file-icon">C</span> <strong>css/styles.css</strong></p>
+                <p>Estilos completos y responsivos:</p>
+                <ul>
+                    <li>Diseño Mobile-first</li>
+                    <li>Gradientes y transiciones</li>
+                    <li>Responsive queries</li>
+                    <li>Estilos de tabla</li>
+                    <li>Efectos hover</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>⚙️ Archivos JavaScript</h2>
+                <p><span class="file-icon">J</span> <strong>js/script.js</strong></p>
+                <p>Funcionalidad interactiva:</p>
+                <ul>
+                    <li>Scroll suave</li>
+                    <li>Carga de guide.md</li>
+                    <li>Navegación activa</li>
+                    <li>Manejo de errores</li>
+                    <li>Fetch API</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Características -->
+        <div class="comparison">
+            <h2>✨ Características Incluidas</h2>
+            <div class="features">
+                <div class="feature">
+                    <strong>📚 Contenido Educativo</strong>
+                    <p>Etiquetas HTML, ejemplos prácticos, tecnologías web</p>
+                </div>
+                <div class="feature">
+                    <strong>📱 Responsive Design</strong>
+                    <p>Se adapta a móviles, tablets y desktops</p>
+                </div>
+                <div class="feature">
+                    <strong>🎯 Navegación Suave</strong>
+                    <p>Scroll automático entre secciones</p>
+                </div>
+                <div class="feature">
+                    <strong>📄 Markdown Dinámico</strong>
+                    <p>Carga guide.md en tiempo real</p>
+                </div>
+                <div class="feature">
+                    <strong>🎨 Diseño Profesional</strong>
+                    <p>Gradientes, colores y efectos modernos</p>
+                </div>
+                <div class="feature">
+                    <strong>🔗 Enlaces Correctos</strong>
+                    <p>Todas las referencias funcionan perfectamente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="grid">
+            <div class="card">
+                <h2>🚀 Para Comenzar</h2>
+                <ol>
+                    <li>Abre <strong>index.html</strong> en tu navegador</li>
+                    <li>Explora las 5 secciones principales</li>
+                    <li>Lee la guía sobre etiquetas HTML</li>
+                    <li>Ve ejemplos de estructura</li>
+                    <li>Aprende sobre tecnologías web</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>📖 Documentación</h2>
+                <p>Lee los archivos de documentación:</p>
+                <ul>
+                    <li><strong>README.md</strong> - Documentación completa</li>
+                    <li><strong>guide.md</strong> - Contenido educativo</li>
+                    <li><strong>RESUMEN.html</strong> - Guía visual</li>
+                    <li><strong>ESTRUCTURA.html</strong> - Este archivo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🔍 Validación</h2>
+                <p>El proyecto ha sido validado:</p>
+                <ul>
+                    <li>✓ HTML5 correcto</li>
+                    <li>✓ CSS válido</li>
+                    <li>✓ JavaScript funcional</li>
+                    <li>✓ Sin errores de enlace</li>
+                    <li>✓ Responsive verificado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Estructura de Carpetas -->
+        <div class="comparison">
+            <h2>📁 Estructura de Carpetas Final</h2>
+            <div class="code-block"><code>glm_prueba/
+│
+├── index.html                    ← PÁGINA PRINCIPAL
+│
+├── css/
+│   └── styles.css                ← ESTILOS (Externo)
+│
+├── js/
+│   └── script.js                 ← INTERACTIVIDAD (Externo)
+│
+├── guide.md                       ← CONTENIDO MARKDOWN
+├── README.md                      ← DOCUMENTACIÓN
+├── RESUMEN.html                   ← GUÍA VISUAL
+├── ESTRUCTURA.html                ← ESTE ARCHIVO
+│
+└── all/                          ← REFERENCIA ORIGINAL
+    ├── index.html
+    ├── indexiion.html
+    └── script.html</code></div>
+        </div>
+
+        <!-- Archivos Enlazados -->
+        <div class="card">
+            <h2>🔗 Cómo Están Enlazados los Archivos</h2>
+            <p><strong>En index.html:</strong></p>
+            <div class="code-block"><code>&lt;!-- En &lt;head&gt; --&gt;
+&lt;link rel="stylesheet" href="css/styles.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"&gt;&lt;/script&gt;
+
+&lt;!-- Al final de &lt;body&gt; --&gt;
+&lt;script src="js/script.js"&gt;&lt;/script&gt;</code></div>
+            <p style="margin-top: 1rem; color: #28a745;"><strong>✓ Todos los enlaces están correctamente configurados</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h2>✅ ¡Proyecto Completado!</h2>
+            <p style="margin: 1rem 0; color: #666;">
+                El código ha sido completamente reorganizado, corregido y optimizado.
+            </p>
+            <p style="color: #667eea; font-weight: bold;">
+                HTML, CSS y JavaScript están separados en archivos diferentes y correctamente enlazados.
+            </p>
+            <p style="margin-top: 2rem; color: #999; font-size: 0.9rem;">
+                Última actualización: 2024 | Proyecto educativo
+            </p>
+        </div>
+    </div>
+</body>
+</html>

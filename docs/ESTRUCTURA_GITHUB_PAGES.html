@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura GitHub Pages - Proyecto HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .section {
+            margin-bottom: 2.5rem;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 2rem;
+            background: #f9f9f9;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.75rem;
+        }
+        .tree {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+        .tree code {
+            color: inherit;
+        }
+        .highlight {
+            background: #ffff99;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+        .check {
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .steps {
+            list-style: none;
+            counter-reset: step;
+        }
+        .steps li {
+            counter-increment: step;
+            padding: 1rem 1rem 1rem 3rem;
+            margin-bottom: 0.5rem;
+            background: #f0f7ff;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+            position: relative;
+        }
+        .steps li:before {
+            content: counter(step);
+            position: absolute;
+            left: 0.75rem;
+            top: 1rem;
+            background: #007bff;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .before, .after {
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+        .before {
+            background: #ffe0e0;
+            border-color: #dc3545;
+        }
+        .before h3 {
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+        .after {
+            background: #e0ffe0;
+            border-color: #28a745;
+        }
+        .after h3 {
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+        .before p, .after p {
+            font-size: 0.9rem;
+        }
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        .feature-icon {
+            font-size: 1.3rem;
+            margin-right: 0.75rem;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .code {
+            background: #f5f5f5;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Estructura GitHub Pages</h1>
+        <p class="subtitle">Tu proyecto está listo para desplegar</p>
+
+        <!-- Resumen de Cambios -->
+        <div class="section">
+            <h2>✅ Lo que se hizo</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Antes (Desorganizado)</h3>
+                    <div class="feature">
+                        <div class="feature-icon">📁</div>
+                        <div class="feature-text">Raíz con muchos archivos HTML</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">😕</div>
+                        <div class="feature-text">Difícil de mantener</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚠️</div>
+                        <div class="feature-text">Poco profesional</div>
+                    </div>
+                </div>
+                <div class="after">
+                    <h3>✅ Después (Limpio)</h3>
+                    <div class="feature">
+                        <div class="feature-icon">📄</div>
+                        <div class="feature-text">Solo index.html en raíz</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <div class="feature-text">Estructura profesional</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">Listo para GitHub Pages</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estructura Nueva -->
+        <div class="section">
+            <h2>📊 Estructura Final</h2>
+            <div class="tree"><code>
+glm_prueba/                      ← Raíz del proyecto
+│
+├── <span class="highlight">index.html</span>              ← ENTRADA ÚNICA ✓ Limpio
+├── <span class="highlight">README.md</span>              ← Estándar GitHub ✓
+├── <span class="highlight">.gitignore</span>             ← Archivos ignorados ✓
+│
+├── <span class="highlight">css/</span>
+│   └── styles.css              ← Estilos
+│
+├── <span class="highlight">js/</span>
+│   └── script.js               ← Scripts (actualizado)
+│
+├── <span class="highlight">docs/</span>                  ← NUEVA CARPETA ✓
+│   ├── guide.md                ← Contenido principal
+│   ├── RESUMEN.html
+│   ├── ESTRUCTURA.html
+│   ├── VALIDACION.html
+│   ├── SOLUCION_CORS.html
+│   ├── ETIQUETAS_HTML.html
+│   ├── index-offline.html
+│   ├── INICIO_RAPIDO.txt
+│   └── FIX_CORS.txt
+│
+└── <span class="highlight">all/</span>                   ← Original (puede eliminarse)
+            </code></div>
+        </div>
+
+        <!-- Cambios Realizados -->
+        <div class="section">
+            <h2>🔧 Cambios Realizados</h2>
+            <div class="feature">
+                <div class="feature-icon"><span class="check">✓</span></div>
+                <div class="feature-text">Creada carpeta <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><span class="check">✓</span></div>
+                <div class="feature-text">Movido <span class="code">guide.md</span> a <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><span class="check">✓</span></div>
+                <div class="feature-text">Movidos archivos de referencia HTML a <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><span class="check">✓</span></div>
+                <div class="feature-text">Actualizado <span class="code">js/script.js</span>: <span class="code">fetch('guide.md')</span> → <span class="code">fetch('docs/guide.md')</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><span class="check">✓</span></div>
+                <div class="feature-text">Creado <span class="code">.gitignore</span> recomendado</div>
+            </div>
+        </div>
+
+        <!-- Ventajas -->
+        <div class="section">
+            <h2>✨ Ventajas para GitHub Pages</h2>
+            <div class="feature">
+                <div class="feature-icon">📁</div>
+                <div class="feature-text"><strong>Raíz limpia:</strong> Solo index.html es visible</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text"><strong>Profesional:</strong> Estructura estándar de proyectos</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <div class="feature-text"><strong>Listo para producción:</strong> Sin cambios adicionales</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📖</div>
+                <div class="feature-text"><strong>Documentación organizada:</strong> Todo en <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text"><strong>GitHub Pages compatible:</strong> Detecta automáticamente <span class="code">index.html</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-text"><strong>Fácil de mantener:</strong> Estructura clara y escalable</div>
+            </div>
+        </div>
+
+        <!-- Próximos Pasos -->
+        <div class="section">
+            <h2>🚀 Próximos Pasos para GitHub Pages</h2>
+            <ol class="steps">
+                <li>Crear repositorio en GitHub (ej: <span class="code">mi-guia-html</span>)</li>
+                <li>Inicializar Git: <span class="code">git init</span></li>
+                <li>Agregar archivos: <span class="code">git add .</span></li>
+                <li>Primer commit: <span class="code">git commit -m "Inicial: Guía HTML"</span></li>
+                <li>Conectar GitHub: <span class="code">git remote add origin https://github.com/TU_USUARIO/mi-guia-html.git</span></li>
+                <li>Cambiar a main: <span class="code">git branch -M main</span></li>
+                <li>Push: <span class="code">git push -u origin main</span></li>
+                <li>En GitHub Settings → Pages: Seleccionar rama "main" y carpeta "/"</li>
+                <li>¡Listo! Tu sitio estará en: <span class="code">https://TU_USUARIO.github.io/mi-guia-html</span></li>
+            </ol>
+        </div>
+
+        <!-- Verificación -->
+        <div class="section">
+            <h2>✅ Verificación Previa</h2>
+            <p>Antes de desplegar en GitHub, verifica localmente:</p>
+            <div class="code">python -m http.server 8000</div>
+            <p style="margin-top: 1rem;">Abre <span class="code">http://localhost:8000</span> y comprueba:</p>
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">index.html se carga correctamente</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">guide.md se carga desde <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">CSS y JavaScript funcionan</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">Navegación funciona correctamente</div>
+            </div>
+        </div>
+
+        <!-- Nota Importante -->
+        <div class="success">
+            <h3>✓ Tu proyecto está listo para GitHub Pages</h3>
+            <p style="margin-top: 0.5rem;">
+                Es una página estática, organizada profesionalmente y lista para producción.
+                No requiere cambios adicionales. Solo necesitas crear el repositorio y hacer push.
+            </p>
+        </div>
+
+        <!-- Opcional -->
+        <div class="section">
+            <h2>📝 Recomendaciones Opcionales</h2>
+            <div class="feature">
+                <div class="feature-icon">🗑️</div>
+                <div class="feature-text">Eliminar carpeta <span class="code">all/</span> (archivos originales ya no necesarios)</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📖</div>
+                <div class="feature-text">Mejorar <span class="code">README.md</span> con descripción del proyecto</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+                <div class="feature-text">Agregar enlaces en <span class="code">README.md</span> a los archivos en <span class="code">docs/</span></div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📜</div>
+                <div class="feature-text">Crear <span class="code">LICENSE</span> para el proyecto (opcional)</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h2>🎉 ¡Estructura Completa!</h2>
+            <p>Tu proyecto está optimizado para GitHub Pages</p>
+            <p style="margin-top: 1rem; color: #667eea; font-weight: bold;">
+                Página estática | Estructura limpia | Listo para producción
+            </p>
+            <p style="margin-top: 1.5rem; color: #999; font-size: 0.9rem;">
+                Archivo: ESTRUCTURA_GITHUB_PAGES.html | 2024
+            </p>
+        </div>
+    </div>
+</body>
+</html>

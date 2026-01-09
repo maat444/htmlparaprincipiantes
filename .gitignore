@@ -1,0 +1,35 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Archivos del editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node modules (si decides usar herramientas de build)
+node_modules/
+package-lock.json
+
+# Build output (si decides usar minificadores)
+dist/
+build/
+
+# Archivos de log
+*.log
+npm-debug.log*
+
+# Archivos temporales
+tmp/
+temp/
+
+# Ambiente local
+.env
+.env.local
+
+# Carpeta original (puede eliminarse)
+all/
